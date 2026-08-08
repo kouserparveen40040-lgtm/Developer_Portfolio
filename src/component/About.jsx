@@ -16,64 +16,73 @@ function AboutPage() {
   ];
 
   return (
-    <section id="about" className="about section">
-      <div className="container" data-aos="fade-up" data-aos-delay="100">
-        <div className="row gy-4">
-          <div className="col-md-6">
-            <div className="row justify-content-between gy-4">
-              <div className="col-lg-5">
-                <img src={profileImg} className="img-fluid" alt="Profile" />
-              </div>
-              <div className="col-lg-7 about-info">
-                <p><strong>Name: </strong> <span>Kouser parveen</span></p>
-                <p><strong>Profile: </strong> <span>React.js Developer</span></p>
-                <p><strong>Email: </strong> <span>umer4040445@gmail.com</span></p>
-                <p><strong>Phone: </strong> <span>(92) 3030466514</span></p>
-              </div>
+     <section
+        style={{
+          padding: "100px 20px",
+          background: "#f8f3f3",
+          color: "white"
+        }}
+        data-aos="fade-up"
+      >
+        <div className="container">
+          <div className="row align-items-center">
+
+            <div className="col-lg-5 text-center">
+              <img
+                src={profileImg}
+                alt=""
+                style={{
+                  width: "280px",
+                  height: "280px",
+                  borderRadius: "50%",
+                  border: "5px solid #cc12f1",
+                  objectFit: "cover",
+                  boxShadow: "0 0 25px #cc12f1"
+                }}
+              />
             </div>
 
-            <div className="skills-content skills-animation">
-              <h5>Skills</h5>
+            <div className="col-lg-7">
+              <h1 style={{ color: "#cc12f1" }}>About Me</h1>
+
+              <p style={{ color: "#0e0d0d", lineHeight: "28px" }}>
+                I am a passionate React Developer who builds modern,
+                responsive and user-friendly web applications using
+                React, Node.js and MongoDB.
+              </p>
+
+              <br />
+
               {skills.map((skill, i) => (
-                <div className="progress" key={i}>
-                  <span className="skill">
-                    <span>{skill.name}</span> <i className="val">{skill.value}%</i>
-                  </span>
-                  <div className="progress-bar-wrap">
+                <div key={i} style={{ marginBottom: "15px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <span>{skill.name}</span>
+                    <span>{skill.value}%</span>
+                  </div>
+
+                  <div
+                    style={{
+                      height: "10px",
+                      background: "#222",
+                      borderRadius: "10px"
+                    }}
+                  >
                     <div
-                      className="progress-bar"
-                      role="progressbar"
-                      aria-valuenow={skill.value}
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    ></div>
+                      style={{
+                        width: `${skill.value}%`,
+                        height: "100%",
+                        background: "#cc12f1",
+                        borderRadius: "10px"
+                      }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="col-md-6">
-            <div className="about-me">
-              <h4>About me</h4>
-              <p>
-                Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Curabitur arcu erat, accumsan id
-                imperdiet et, porttitor at sem. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
-                Nulla porttitor accumsan tincidunt.
-              </p>
-              <p>
-                Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Vivamus suscipit tortor eget felis
-                porttitor volutpat. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui. Porttitor at sem.
-              </p>
-              <p>
-                Nulla porttitor accumsan tincidunt. Quisque velit nisi, pretium ut lacinia in, elementum id enim.
-                Nulla porttitor accumsan tincidunt. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a.
-              </p>
-            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
   );
 }
 

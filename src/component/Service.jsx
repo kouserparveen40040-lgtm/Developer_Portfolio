@@ -1,93 +1,187 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+
+
+
 const services = [
-{
-  icon: "bi-activity",
-  title: ".NET",
-  description:
-    ".NET ek powerful framework hai jo secure, scalable aur high-performance applications banane ke liye use hota hai. Iska use web, desktop aur enterprise-level applications develop karne ke liye kiya jata hai.",
-  delay: 100,
-},
-{
-  icon: "bi-broadcast",
-  title: "PHP",
-  description:
-    "PHP ek powerful server-side scripting language hai jo dynamic websites aur web applications banane ke liye use hoti hai. Ye databases ke sath easily integrate hoti hai aur forms, authentication, aur backend logic handle karti hai.",
-  delay: 200,
-},
-{
-  icon: "bi-easel",
-  title: "Angular",
-  description:
-    "Angular ek powerful frontend framework hai jo dynamic aur scalable single-page applications banane ke liye use hota hai. Ye .NET APIs ke sath easily integrate hota hai aur secure, fast data communication provide karta hai.",
-  delay: 300,
-},
-{
-  icon: "bi-bounding-box-circles",
-  title: "MERN Stack",
-  description:
-    "MERN Stack ek full-stack development technology hai jisme MongoDB, Express.js, React.js aur Node.js shamil hote hain. Iska use modern, scalable aur high-performance web applications banane ke liye kiya jata hai.",
-  delay: 400,
-},
+  {
+    icon: "bi-activity",
+    title: ".NET",
+    description:
+      ".NET ek powerful framework hai jo secure, scalable aur high-performance applications banane ke liye use hota hai.",
+  },
+  {
+    icon: "bi-broadcast",
+    title: "PHP",
+    description:
+      "PHP ek powerful server-side scripting language hai jo dynamic websites aur applications banane ke liye use hoti hai.",
+  },
+  {
+    icon: "bi-easel",
+    title: "Angular",
+    description:
+      "Angular ek frontend framework hai jo scalable single-page applications banata hai.",
+  },
+  {
+    icon: "bi-bounding-box-circles",
+    title: "MERN Stack",
+    description:
+      "MongoDB, Express.js, React.js aur Node.js ka complete full-stack solution.",
+  },
+  {
+    icon: "bi-calendar4-week",
+    title: "Flutter",
+    description:
+      "Flutter Android aur iOS apps ke liye ek fast UI framework hai.",
+  },
+  {
+    icon: "bi-chat-square-text",
+    title: "Social Media Marketing",
+    description:
+      "Brands ki online growth aur engagement improve karne ke liye use hota hai.",
+  },
 
-{
-  icon: "bi-calendar4-week",
-  title: "Flutter",
-  description:
-    "Flutter ek open-source UI framework hai jo single codebase se fast aur beautiful mobile applications (Android & iOS) develop karne ke liye use hota hai. Ye high performance aur smooth UI provide karta hai.",
-  delay: 500,
-},
-
-{
-  icon: "bi-chat-square-text",
-  title: "Social Media Marketing",
-  description:
-    "Social Media Marketing ka use brands aur businesses ki online presence grow karne ke liye hota hai. Isme content creation, audience engagement, page management aur analytics ke zariye reach aur sales improve ki jati hai.",
-  delay: 600,
-},
-
+  // ✅ NEW 3 CARDS ADDED
+  {
+    icon: "bi-code-slash",
+    title: "React.js",
+    description:
+      "React.js ek modern frontend library hai jo fast aur interactive UI banati hai.",
+  },
+  {
+    icon: "bi-database",
+    title: "Node.js",
+    description:
+      "Node.js server-side JavaScript runtime hai jo fast backend development ke liye use hota hai.",
+  },
+  {
+    icon: "bi-git",
+    title: "Git & GitHub",
+    description:
+      "Version control system jo code manage aur collaboration ke liye use hota hai.",
+  },
 ];
 
 function Services() {
   return (
-    <section id="services" className="services section">
-      <div className="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>
-          Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
-          consectetur velit
-        </p>
-      </div>
+    <>
+      <section
+        id="services"
+        style={{
+          padding: "100px 20px",
+          background: "#f8f9fa",
+        }}
+      >
+        <div className="container">
 
-      <div className="container">
-        <div className="row gy-4">
-          {services.map((service, index) => (
-            <div
-              className="col-lg-4 col-md-6"
-              data-aos="fade-up"
-              data-aos-delay={service.delay}
-              key={index}
-            >
-              <div className="service-item position-relative">
-                <div className="icon">
-                  <i className={`bi ${service.icon}`}></i>
-                </div>
-                <a href="#" className="stretched-link">
+          <div
+            style={{
+              textAlign: "center",
+              marginBottom: "50px",
+            }}
+          >
+            <h1>My Services</h1>
+            <p>Technologies & services I work with</p>
+          </div>
+
+          <div className="row">
+
+            {services.map((service, index) => (
+
+              <div
+                className="col-lg-4 col-md-6 mb-4"
+                key={index}
+                style={{
+                  animation:
+                    index % 2 === 0
+                      ? "leftToRight 1.5s ease"
+                      : "rightToLeft 1.5s ease",
+                }}
+              >
+
+                <div
+                  style={{
+                    background: "#fff",
+                    padding: "30px",
+                    borderRadius: "20px",
+                    textAlign: "center",
+                    height: "100%",
+                    cursor: "pointer",
+                    transition: ".4s",
+                    boxShadow:
+                      "0px 5px 15px rgba(0,0,0,.1)"
+                  }}
+
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform =
+                      "translateY(-10px) scale(1.03)";
+
+                    e.currentTarget.style.boxShadow =
+                      "0px 15px 25px rgba(0,0,0,.2)";
+                  }}
+
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform =
+                      "translateY(0px)";
+
+                    e.currentTarget.style.boxShadow =
+                      "0px 5px 15px rgba(0,0,0,.1)";
+                  }}
+                >
+
+                  <div
+                    style={{
+                      fontSize: "45px",
+                      color: "#cc12f1",
+                      marginBottom: "15px",
+                    }}
+                  >
+                    <i className={`bi ${service.icon}`}></i>
+                  </div>
+
                   <h3>{service.title}</h3>
-                </a>
-                <p>{service.description}</p>
+
+                  <p>{service.description}</p>
+
+                </div>
+
               </div>
-            </div>
-          ))}
+
+            ))}
+
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
+      <style>
+        {`
+          @keyframes leftToRight{
+            from{
+              opacity:0;
+              transform:translateX(-100px);
+            }
 
+            to{
+              opacity:1;
+              transform:translateX(0);
+            }
+          }
 
+          @keyframes rightToLeft{
+            from{
+              opacity:0;
+              transform:translateX(100px);
+            }
 
-
+            to{
+              opacity:1;
+              transform:translateX(0);
+            }
+          }
+        `}
+      </style>
+    </>
   );
 }
 
